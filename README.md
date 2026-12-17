@@ -57,3 +57,30 @@ is the point of those two cases, not a bug to fix.
    commit and push (GitHub Pages redeploys automatically within ~a minute).
 4. Run the crawl source again — only that one page should show as `updated`
    in the report; the rest should stay `unchanged`.
+
+## URL list with max depth (`url-list/`)
+
+An isolated tree for the crawler's URL-list mode with link-following (buddy/scrum#996).
+None of its pages link into the rest of this site, so page counts are exact. The same
+files are listed as two different websites: site A from GitHub Pages (`github.io`) and
+site B from raw.githack.com (`githack.com`), which serves this repo with the right
+content type.
+
+| Listed URL | Tree below it |
+| --- | --- |
+| A: `https://ys-ztm.github.io/test-crawl-website/url-list/a/index.html` | `a1` → `a1-deep` → `a1-deeper`, `a2`, `produkte/p1`, `blog/b1`; plus an external link to example.com |
+| B: `https://raw.githack.com/ys-ztm/test-crawl-website/main/url-list/b/index.html` | `b1` → `b1-deep`; plus an absolute link to A's `cross-only.html` on the other domain |
+| C: `https://postman-echo.com/redirect-to?url=https://ys-ztm.github.io/test-crawl-website/url-list/c/index.html` | redirects to `c/index`, which links `c1` |
+
+Expected with A + B listed:
+
+| Setting | Pages |
+| --- | --- |
+| depth 0 | 2: both listed pages |
+| depth 1 | 7: + `a1`, `a2`, `produkte/p1`, `blog/b1`, `b1` |
+| depth 2 | 9: + `a1-deep`, `b1-deep` |
+| depth 3 | 10: + `a1-deeper` |
+| depth 1, URL pattern `*/produkte/*` | 3: both listed pages (never filtered) + `produkte/p1` |
+| depth 3, Max Pages 4 | 4: both listed pages + 2 subpages, "max pages reached" |
+
+Never crawled: example.com, `cross-only.html`. C alone at depth 1: 2 pages, `c/index` and `c1`.

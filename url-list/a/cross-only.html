@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Site A - Cross only</title>
+  <meta name="description" content="Crawl test fixture - URL list with max depth (buddy/scrum#996)" />
+</head>
+
+<body>
+  <main>
+    <h2>Site A - Cross only</h2>
+    <p>
+      Linked only from site B, by absolute URL on the other domain. It must never appear in a crawl: site B's crawl stays on site B's domain. This page belongs to the URL-list fixture: a small isolated tree of pages
+      used to check how far a URL-list crawl follows links from each listed address,
+      and that it never leaves that address's own website.
+    </p>
+
+    <p id="content-marker"><strong>Content marker:</strong> a-cross-only-v1</p>
+  </main>
+</body>
+
+</html>
